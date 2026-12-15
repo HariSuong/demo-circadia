@@ -7,7 +7,7 @@ export default function Home() {
       <div className="w-full max-w-[680px] overflow-hidden rounded-2xl bg-[#FFFFFF] shadow-lg">
         <div className="w-full">
           <Image
-            src="/banner-demo.png"
+            src="/images/banner-demo.png"
             alt="Circadia Việt Nam - Đăng ký tham gia Demo sản phẩm dược mỹ phẩm"
             width={1344}
             height={756}
