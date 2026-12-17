@@ -11,6 +11,12 @@ import {
   validateRegistration,
 } from "@/lib/registration";
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
 const DEFAULT_BUSINESS_MODEL = BUSINESS_MODELS[0];
 
 export function DemoRegistrationForm() {
@@ -103,6 +109,10 @@ export function DemoRegistrationForm() {
           data.error || "Không thể gửi thông tin đăng ký. Vui lòng thử lại sau."
         );
         return;
+      }
+
+      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+        window.fbq("track", "Lead");
       }
 
       setSubmittedPhone(normalizePhone(phone));
